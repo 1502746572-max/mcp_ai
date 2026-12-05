@@ -7,3 +7,7 @@ managed_components/
 *.bin
 *.elf
 *.map
+.env
+.venv/
+__pycache__/
+*.pyc
