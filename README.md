@@ -120,6 +120,20 @@ idf.py build
 idf.py -p COMx flash monitor
 ```
 
+### 关键 menuconfig 项（这两个值改了才不再复位）
+
+| 配置项 | 值 | 作用 |
+| --- | --- | --- |
+| `CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL` | `16384` | ≤16KB 的分配强制落在内部 RAM，保证小对象不会掉进 PSRAM |
+| `CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL` | `32768` | 预留 32KB 内部 RAM，专门给"DMA / 必须内部"的数据用 |
+
+**为什么这两个值是关键**：PSRAM 的 DMA 弹跳缓冲（PSRAM→SRAM）、LVGL flush 缓冲、Wi-Fi 协议栈
+全都在抢内部 SRAM。一旦内部连续块不够，`esp_lcd_panel_io_tx_color()` 入队就直接失败
+（`queue color failed`），LVGL 收不到 `flush_ready` 会一直等，界面就此挂死，最终触发看门狗复位。
+显式调大这两个值之后，复位问题消失。
+
+另外 `Component config → ESP PSRAM` 里确认 **Support for external, SPI-connected RAM** 已勾选，
+Camera 侧 **Enable PSRAM DMA mode by default** 也勾上。
 ### 分区表
 
 ```csv
@@ -206,6 +220,8 @@ ESP32_IP = "172.20.10.11"   # 改成串口日志里 esp32 实际拿到的 IP
   3. 调大 `trans_queue_depth`，给 LVGL 留缓冲；
   4. 兜底：flush 回调里检查 `draw_bitmap` 返回值，失败时主动 `lv_display_flush_ready()`——
      丢一帧也比整个界面挂死好。
+  5. **调整 SPIRAM 的两个 Kconfig 值**（`MALLOC_ALWAYSINTERNAL=16384`、`MALLOC_RESERVE_INTERNAL=32768`，见 §4）——
+     保证 DMA 需要的内部内存始终有预留，这一条才是彻底解决复位的地方。
 
 ### 7.2 摄像头初始化失败 / 看门狗重启：I2C 新旧驱动冲突
 
