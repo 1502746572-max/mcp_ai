@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <text x="490" y="38" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f3864">ESP32-S3 语音视觉终端 · 硬件框图</text>
+  <text x="490" y="62" text-anchor="middle" font-size="13" fill="#666666">实线＝数据通路　虚线＝控制/配置</text>
+
+  <!-- 中心 MCU -->
+  <rect x="378" y="232" width="230" height="150" rx="10" fill="#e8eefb" stroke="#1f3864" stroke-width="2"/>
+  <text x="493" y="266" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f3864">ESP32-S3</text>
+  <text x="493" y="290" text-anchor="middle" font-size="12.5" fill="#333333">双核 LX7 · 240MHz</text>
+  <text x="493" y="310" text-anchor="middle" font-size="12.5" fill="#333333">512KB 内部 SRAM</text>
+  <text x="493" y="330" text-anchor="middle" font-size="12.5" fill="#333333">FreeRTOS · 双核绑定</text>
+  <text x="493" y="356" text-anchor="middle" font-size="11.5" fill="#8a5a00">核 0：网络与采集　核 1：解码与渲染</text>
+
+  <!-- 左侧外设 -->
+  <rect x="40" y="86" width="176" height="62" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="128" y="112" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1f3864">OV2640</text>
+  <text x="128" y="132" text-anchor="middle" font-size="11.5" fill="#555555">摄像头 · DVP 并口</text>
+
+  <rect x="40" y="236" width="176" height="62" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="128" y="262" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1f3864">ES8311</text>
+  <text x="128" y="282" text-anchor="middle" font-size="11.5" fill="#555555">音频 Codec · I2S</text>
+
+  <rect x="40" y="386" width="176" height="62" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="128" y="412" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1f3864">ST7789</text>
+  <text x="128" y="432" text-anchor="middle" font-size="11.5" fill="#555555">240×240 · SPI</text>
+
+  <!-- 左右麦克风/喇叭 -->
+  <text x="128" y="330" text-anchor="middle" font-size="11.5" fill="#777777">麦克风 / 喇叭</text>
+  <line x1="128" y1="298" x2="128" y2="316" stroke="#aaaaaa" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- 右侧存储与电源 -->
+  <rect x="768" y="86" width="172" height="58" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="854" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3864">PSRAM</text>
+  <text x="854" y="129" text-anchor="middle" font-size="11.5" fill="#555555">音频/图像大缓冲</text>
+
+  <rect x="768" y="162" width="172" height="58" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="854" y="186" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3864">Flash</text>
+  <text x="854" y="205" text-anchor="middle" font-size="11.5" fill="#555555">固件 · 唤醒词模型</text>
+
+  <rect x="768" y="330" width="172" height="58" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="854" y="354" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3864">USB-C 5V</text>
+  <text x="854" y="373" text-anchor="middle" font-size="11.5" fill="#555555">降压 → 3.3V</text>
+
+  <rect x="768" y="420" width="172" height="54" rx="8" fill="#f4f7fc" stroke="#5578a8"/>
+  <text x="854" y="443" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3864">按键</text>
+  <text x="854" y="461" text-anchor="middle" font-size="11.5" fill="#555555">配网 / 复位 / 打断</text>
+
+  <!-- 连线：左 -->
+  <line x1="216" y1="117" x2="378" y2="252" stroke="#2e7d32" stroke-width="2"/>
+  <text x="236" y="156" font-size="11.5" fill="#2e7d32">DVP 8bit · PCLK/HREF/VSYNC</text>
+  <line x1="216" y1="134" x2="378" y2="272" stroke="#c62828" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="242" y="200" font-size="11.5" fill="#c62828">SCCB (I2C0 共用)</text>
+
+  <line x1="216" y1="267" x2="378" y2="290" stroke="#2e7d32" stroke-width="2"/>
+  <text x="228" y="300" font-size="11.5" fill="#2e7d32">I2S 音频流</text>
+  <line x1="216" y1="284" x2="378" y2="310" stroke="#c62828" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="236" y="330" font-size="11.5" fill="#c62828">I2C0 配置</text>
+
+  <line x1="216" y1="417" x2="378" y2="372" stroke="#2e7d32" stroke-width="2"/>
+  <text x="238" y="405" font-size="11.5" fill="#2e7d32">SPI + DMA 刷屏</text>
+
+  <!-- 连线：右 -->
+  <line x1="608" y1="262" x2="768" y2="120" stroke="#2e7d32" stroke-width="2"/>
+  <text x="624" y="150" font-size="11.5" fill="#2e7d32">SPI</text>
+
+  <line x1="608" y1="285" x2="768" y2="192" stroke="#2e7d32" stroke-width="2"/>
+
+  <line x1="608" y1="345" x2="768" y2="360" stroke="#c62828" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="656" y="340" text-anchor="middle" font-size="11.5" fill="#c62828">3.3V 供电</text>
+
+  <line x1="768" y1="447" x2="608" y2="382" stroke="#c62828" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="636" y="432" font-size="11.5" fill="#c62828">GPIO</text>
+
+  <!-- 底部说明 -->
+  <rect x="40" y="500" width="900" height="88" rx="8" fill="#fbfbfb" stroke="#dddddd"/>
+  <text x="60" y="526" font-size="12.5" fill="#333333">· 摄像头 SCCB 与 ES8311 共用 I2C0：两者初始化有先后顺序，先起 I2C0 再初始化摄像头，否则总线冲突。</text>
+  <text x="60" y="550" font-size="12.5" fill="#333333">· 音频为硬实时、界面为软实时，故按 RMS 划优先级并做双核绑定；PSRAM 只放"大而整"的缓冲。</text>
+  <text x="60" y="574" font-size="12.5" fill="#333333">· 摄像头预览与 LVGL 刷屏共用 SPI：同一时刻只允许一路持有总线，否则 DMA 队列溢出。</text>
+</svg>
